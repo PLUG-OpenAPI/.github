@@ -88,7 +88,10 @@ call("/krstock/quote/v1/currentPrice", {"iem_cd": "005930", "market_cd": "KRX"})
 load_master("m_new_stock")     # 전 종목 마스터 (자동 다운로드·캐시)
 ```
 
-인증·토큰 캐시(24시간)·에러 판정이 모두 포함되어 있어 직접 짜실 필요가 없습니다.
+인증·토큰 캐시(24시간)·연속조회·호출 간격 조절이 모두 포함되어 있어 직접 짜실 필요가 없습니다.
+
+> ⚠️ SDK 는 업무 성공/실패를 **판정하지 않습니다.** HTTP 200 이면 응답을 그대로 돌려주니, 응답의 `rsp_msg` 문장을 읽고 판단하세요.
+> 주문처럼 되돌릴 수 없는 처리 전에는 직전 조회의 `rsp_msg` 를 꼭 확인하세요.
 
 > 🔒 접속 주소에 오타가 있으면 **호출하기 전에** 막고 비슷한 이름을 알려줍니다.
 > 앱키·시크릿이 엉뚱한 서버로 전송되는 것을 방지합니다.
@@ -111,7 +114,7 @@ python snippets/krstock/current_price/chk_current_price.py
 ## AI·에이전트로 개발한다면
 
 1. **명세 정본** — [llms.txt](https://www.nhplug.com/llms.txt) (N2: [n2plug.com/llms.txt](https://www.n2plug.com/llms.txt))
-   전체 문맥이 한 번에 필요하면 [llms-full.txt](https://www.nhplug.com/llms-full.txt) (약 160KB)
+   전체 문맥이 한 번에 필요하면 [llms-full.txt](https://www.nhplug.com/llms-full.txt)
 2. **규칙 파일** — [templates/](https://github.com/PLUG-OpenAPI/nhplug-sdk/blob/main/templates/README.md) 를 프로젝트에 넣으세요
    Antigravity·Codex → `AGENTS.md` · Claude Code → `CLAUDE.md` · **Cursor → `.cursor/rules/nhplug.mdc`**
 3. **IDE 가이드** — [Antigravity·Cursor 로 바이브코딩하기](https://github.com/PLUG-OpenAPI/nhplug-sdk/blob/main/guides/antigravity.md)
