@@ -22,7 +22,7 @@
 | 쓸 것 | 필요한 것 |
 |---|---|
 | Python SDK | **Python 3.10 이상** (`python --version`) |
-| MCP (대화형) | **Node.js 18 이상** (`node -v`) + Claude Desktop |
+| MCP (대화형) | **Node.js 18 이상** (`node -v`) + Claude Desktop 또는 ChatGPT 데스크톱 |
 
 ---
 
@@ -30,7 +30,7 @@
 
 | 하고 싶은 일 | 방법 | 시작 |
 |---|---|---|
-| **대화로** 시세·잔고 조회 (코딩 불필요) | **MCP** — [nhplug-mcp](https://github.com/PLUG-OpenAPI/nhplug-mcp) | Claude 설정에 `npx` 한 줄 |
+| **대화로** 시세·잔고 조회 (코딩 불필요) | **MCP** — [nhplug-mcp](https://github.com/PLUG-OpenAPI/nhplug-mcp) | Claude·ChatGPT 데스크톱 앱에 등록 |
 | **내 프로그램에 넣기** (자동매매·퀀트) | **PyPI** — [nhplug](https://pypi.org/project/nhplug/) | `pip install nhplug` |
 | **예제 보며 배우기** | **GitHub** — [nhplug-sdk](https://github.com/PLUG-OpenAPI/nhplug-sdk) | `git clone` 후 `snippets/` |
 
@@ -70,9 +70,11 @@ Claude Desktop 설정에 붙여넣고 **완전히 종료 후 재실행**하세�
 
 Claude에게 **"삼성전자 현재가 알려줘"** 라고 하면 시세가 나옵니다.
 
+> **ChatGPT 데스크톱**은 설정 화면에서 등록합니다 — [nhplug-mcp 3-2. ChatGPT 데스크톱 앱](https://github.com/PLUG-OpenAPI/nhplug-mcp#3-2-chatgpt-데스크톱-앱)
+
 > **개발·테스트용 모의투자**로 붙이려면 `env` 에 한 줄을 추가하세요 —
 > `"NHPLUG_BASE_URL": "https://moapi.nhplug.com:8443"`
-> MCP 는 안전 기본값으로 **주문 도구가 꺼져 있습니다**(`NHPLUG_ENABLE_TRADING=false`).
+> MCP 는 **조회 전용**입니다 — 주문(매수·매도·정정·취소)은 실행하지 않습니다.
 
 ### ② 코드로 (Python)
 
@@ -140,9 +142,9 @@ python snippets/krstock/current_price/chk_current_price.py
 | 저장소 | 내용 |
 |---|---|
 | [nhplug-sdk](https://github.com/PLUG-OpenAPI/nhplug-sdk) | 파이썬 라이브러리(PyPI `nhplug`) · 샘플 · 종목마스터 파서 · AI 규칙 |
-| [nhplug-mcp](https://github.com/PLUG-OpenAPI/nhplug-mcp) | Claude Desktop 연결용 로컬 MCP 서버 (TypeScript) |
+| [nhplug-mcp](https://github.com/PLUG-OpenAPI/nhplug-mcp) | Claude·ChatGPT 데스크톱 연결용 로컬 MCP 서버 (TypeScript) |
 
-> 대화형 AI 는 안전정책상 **실제 주문을 대신 체결하지 않습니다.** MCP 는 조회·분석·주문 준비까지 담당하고, **실제 매수/매도는 코드(SDK)** 로 실행하는 구성을 권장합니다.
+> MCP 는 **조회 전용**입니다(주문 실행 없음). 시세·잔고 조회와 주문 준비까지 대화로 하고, **실제 매수/매도는 코드(SDK)** 로 실행하세요.
 
 ---
 
